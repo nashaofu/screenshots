@@ -73,8 +73,8 @@ interface GlobalScreenshots {
   save: (arrayBuffer: ArrayBuffer, data: ScreenshotsData) => void
   cancel: () => void
   ok: (arrayBuffer: ArrayBuffer, data: ScreenshotsData) => void
-  on: (channel: string, fn: ScreenshotsListener) => void
-  off: (channel: string, fn: ScreenshotsListener) => void
+  on: (channel: string, fn: ScreenshotsListener) => GlobalScreenshots
+  off: (channel: string, fn: ScreenshotsListener) => GlobalScreenshots
 }
 
 // 需要在electron的preload中提前初始化这个对象，用于渲染进程与主进程通信

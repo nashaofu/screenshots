@@ -37,20 +37,20 @@
   },
   "dependencies": {
     "debug": "^4.4.3",
-    "fs-extra": "^11.3.3",
-    "node-screenshots": "^0.2.8",
+    "fs-extra": "^11.4.1",
+    "node-screenshots": "^0.2.10",
     "react-screenshots": "workspace:*"
   },
   "peerDependencies": {
-    "electron": ">=20"
+    "electron": ">=30"
   },
   "devDependencies": {
-    "@types/debug": "^4.1.12",
+    "@types/debug": "^4.1.13",
     "@types/fs-extra": "^11.0.4",
-    "@types/node": "^25.2.1",
+    "@types/node": "^26.6.12",
     "cross-env": "^10.1.0",
-    "electron": "^39.8.4",
-    "rimraf": "^6.1.2",
-    "typescript": "^5.9.3"
+    "electron": "^45.8.2",
+    "rimraf": "^6.1.6",
+    "typescript": "^7.1.2"
   }
 }

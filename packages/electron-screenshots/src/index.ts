@@ -1,8 +1,9 @@
+import { Buffer } from 'node:buffer';
 import Events from 'node:events';
 import debug, { type Debugger } from 'debug';
 import {
-  BrowserView,
   BrowserWindow,
+  ClipboardItem,
   clipboard,
   type DesktopCapturerSource,
   desktopCapturer,
@@ -10,6 +11,7 @@ import {
   ipcMain,
   nativeImage,
   screen,
+  WebContentsView,
 } from 'electron';
 import fs from 'fs-extra';
 import Event from './event.js';
@@ -47,7 +49,7 @@ export default class Screenshots extends Events {
   // 截图窗口对象
   public $win: BrowserWindow | null = null;
 
-  public $view: BrowserView = new BrowserView({
+  public $view: WebContentsView = new WebContentsView({
     webPreferences: {
       preload: require.resolve('./preload.js'),
       nodeIntegration: false,
@@ -71,6 +73,7 @@ export default class Screenshots extends Events {
     super();
     this.logger = opts?.logger || debug('electron-screenshots');
     this.singleWindow = opts?.singleWindow || false;
+    this.$view.setBackgroundColor('#00000000');
     this.listenIpc();
     this.$view.webContents.loadURL(
       `file://${require.resolve('react-screenshots/dist/electron.html')}`,
@@ -111,7 +114,7 @@ export default class Screenshots extends Events {
     this.$win.blur();
     this.$win.blurWebView();
     this.$win.unmaximize();
-    this.$win.removeBrowserView(this.$view);
+    this.$win.contentView.removeChildView(this.$view);
 
     if (this.singleWindow) {
       this.$win.hide();
@@ -213,7 +216,7 @@ export default class Screenshots extends Events {
       });
     }
 
-    this.$win.setBrowserView(this.$view);
+    this.$win.contentView.addChildView(this.$view);
 
     // 适定平台
     if (process.platform === 'darwin') {
@@ -322,7 +325,8 @@ export default class Screenshots extends Events {
      */
     ipcMain.on(
       'SCREENSHOTS:ok',
-      (_event, buffer: Buffer, data: ScreenshotsData) => {
+      async (_event, arrayBuffer: ArrayBuffer, data: ScreenshotsData) => {
+        const buffer = Buffer.from(arrayBuffer);
         this.logger(
           'SCREENSHOTS:ok buffer.length %d, data: %o',
           buffer.length,
@@ -334,8 +338,20 @@ export default class Screenshots extends Events {
         if (event.defaultPrevented) {
           return;
         }
-        clipboard.writeImage(nativeImage.createFromBuffer(buffer));
-        this.endCapture();
+        try {
+          if (typeof ClipboardItem === 'function') {
+            const image = new Blob([arrayBuffer], { type: 'image/png' });
+            await clipboard.write([new ClipboardItem({ 'image/png': image })]);
+          } else if (
+            'writeImage' in clipboard &&
+            typeof clipboard.writeImage === 'function'
+          ) {
+            clipboard.writeImage(nativeImage.createFromBuffer(buffer));
+          }
+          await this.endCapture();
+        } catch (error) {
+          this.logger('SCREENSHOTS:ok failed %o', error);
+        }
       },
     );
     /**
@@ -357,7 +373,8 @@ export default class Screenshots extends Events {
      */
     ipcMain.on(
       'SCREENSHOTS:save',
-      async (_event, buffer: Buffer, data: ScreenshotsData) => {
+      async (_event, arrayBuffer: ArrayBuffer, data: ScreenshotsData) => {
+        const buffer = Buffer.from(arrayBuffer);
         this.logger(
           'SCREENSHOTS:save buffer.length %d, data: %o',
           buffer.length,
