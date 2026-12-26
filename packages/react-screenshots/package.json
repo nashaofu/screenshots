@@ -1,6 +1,6 @@
 {
   "name": "react-screenshots",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "description": "a screenshot cropper tool by react",
   "type": "module",
   "exports": {

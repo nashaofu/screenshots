@@ -1,4 +1,4 @@
-import type { ReactElement, PointerEvent as ReactPointerEvent } from "react";
+import type { ReactElement, PointerEvent as ReactPointerEvent } from 'react';
 import {
   memo,
   useCallback,
@@ -6,13 +6,13 @@ import {
   useLayoutEffect,
   useRef,
   useState,
-} from "react";
-import useBounds from "../hooks/useBounds";
-import useStore from "../hooks/useStore";
-import ScreenshotsMagnifier from "../ScreenshotsMagnifier";
-import type { Point, Position } from "../types";
-import getBoundsByPoints from "./getBoundsByPoints";
-import "./index.less";
+} from 'react';
+import useBounds from '../hooks/useBounds';
+import useStore from '../hooks/useStore';
+import ScreenshotsMagnifier from '../ScreenshotsMagnifier';
+import type { Point, Position } from '../types';
+import getBoundsByPoints from './getBoundsByPoints';
+import './index.less';
 
 export default memo(function ScreenshotsBackground(): ReactElement | null {
   const { url, image, width, height } = useStore();
@@ -43,11 +43,11 @@ export default memo(function ScreenshotsBackground(): ReactElement | null {
             y: p2.y - y,
           },
           width,
-          height
-        )
+          height,
+        ),
       );
     },
-    [width, height, boundsDispatcher]
+    [width, height, boundsDispatcher],
   );
 
   const onPointerDown = useCallback(
@@ -62,7 +62,7 @@ export default memo(function ScreenshotsBackground(): ReactElement | null {
       };
       isMoveRef.current = false;
     },
-    [bounds]
+    [bounds],
   );
 
   useEffect(() => {
@@ -108,12 +108,12 @@ export default memo(function ScreenshotsBackground(): ReactElement | null {
       pointRef.current = null;
       isMoveRef.current = false;
     };
-    window.addEventListener("pointermove", onPointerMove);
-    window.addEventListener("pointerup", onPointerUp);
+    window.addEventListener('pointermove', onPointerMove);
+    window.addEventListener('pointerup', onPointerUp);
 
     return () => {
-      window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerup', onPointerUp);
     };
   }, [updateBounds]);
 

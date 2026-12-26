@@ -1,4 +1,4 @@
-import type { MutableRefObject } from "react";
+import type { MutableRefObject } from 'react';
 
 export type CanvasContextRef =
   MutableRefObject<CanvasRenderingContext2D | null>;
@@ -34,12 +34,12 @@ export interface HistoryItemSource<S, E> {
   editHistory: HistoryItemEdit<E, S>[];
   draw: (
     ctx: CanvasRenderingContext2D,
-    action: HistoryItemSource<S, E>
+    action: HistoryItemSource<S, E>,
   ) => void;
   isHit?: (
     ctx: CanvasRenderingContext2D,
     action: HistoryItemSource<S, E>,
-    point: Point
+    point: Point,
   ) => boolean;
 }
 
