@@ -1,5 +1,21 @@
 packages:
   - packages/**
 
-onlyBuiltDependencies:
-  - electron
+allowBuilds:
+  core-js: false
+
+minimumReleaseAgeExclude:
+  - node-screenshots-darwin-arm64@0.2.10
+  - node-screenshots-darwin-x64@0.2.10
+  - node-screenshots-linux-arm64-gnu@0.2.10
+  - node-screenshots-linux-arm64-musl@0.2.10
+  - node-screenshots-linux-loong64-gnu@0.2.10
+  - node-screenshots-linux-x64-gnu@0.2.10
+  - node-screenshots-linux-x64-musl@0.2.10
+  - node-screenshots-openharmony-arm64@0.2.10
+  - node-screenshots-openharmony-arm@0.2.10
+  - node-screenshots-openharmony-x64@0.2.10
+  - node-screenshots-win32-arm64-msvc@0.2.10
+  - node-screenshots-win32-ia32-msvc@0.2.10
+  - node-screenshots-win32-x64-msvc@0.2.10
+  - node-screenshots@0.2.10

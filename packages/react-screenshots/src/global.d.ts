@@ -14,8 +14,8 @@ interface GlobalScreenshots {
   save: (arrayBuffer: ArrayBuffer, data: ScreenshotsData) => void;
   cancel: () => void;
   ok: (arrayBuffer: ArrayBuffer, data: ScreenshotsData) => void;
-  on: (channel: string, fn: ScreenshotsListener) => void;
-  off: (channel: string, fn: ScreenshotsListener) => void;
+  on: (channel: string, fn: ScreenshotsListener) => GlobalScreenshots;
+  off: (channel: string, fn: ScreenshotsListener) => GlobalScreenshots;
 }
 
 declare global {
